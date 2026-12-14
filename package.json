@@ -4,8 +4,8 @@
   "private": true,
   "description": "Independent digital wedding/engagement invitation website with Vercel-ready backend, private RSVPs, public wishes/video wishes, and admin dashboard.",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
     "test:e2e": "node tests/e2e.mjs"
   },
   "dependencies": {

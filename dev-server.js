@@ -45,6 +45,7 @@ function serveStatic(req, res, pathname) {
     relFromRoot.startsWith('lib/') ||
     relFromRoot.startsWith('api/') ||
     relFromRoot.startsWith('tests/') ||
+    base === 'dev-server.js' ||
     base === 'server.js' ||
     base === 'package.json' ||
     base === 'package-lock.json'

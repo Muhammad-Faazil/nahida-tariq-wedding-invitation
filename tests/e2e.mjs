@@ -18,7 +18,7 @@ fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
 
 function startServer() {
   return new Promise((resolve, reject) => {
-    const child = spawn("node", ["server.js"], {
+    const child = spawn("node", ["dev-server.js"], {
       env: { ...process.env, PORT: String(PORT), ADMIN_PIN, ALLOW_TEST_CLOCK: "1", GOOGLE_SHEET_ID: "" },
       stdio: ["ignore", "pipe", "pipe"]
     });
@@ -65,7 +65,7 @@ async function checkCleanSourceAndSecurity() {
     "monogram_NT.webp",
     "mirror-nt"
   ];
-  for (const file of ["index.html", "app.js", "admin.html", "invitation.config.js"]) {
+  for (const file of ["index.html", "invitation-app.js", "admin.html", "invitation.config.js"]) {
     const content = fs.readFileSync(path.join(process.cwd(), file), "utf8");
     for (const term of forbiddenShared) {
       assert.equal(content.includes(term), false, `Found forbidden "${term}" in ${file}`);
@@ -73,7 +73,7 @@ async function checkCleanSourceAndSecurity() {
   }
 
   // Admin controls must NOT exist on the public guest invitation
-  for (const file of ["index.html", "app.js"]) {
+  for (const file of ["index.html", "invitation-app.js"]) {
     const content = fs.readFileSync(path.join(process.cwd(), file), "utf8");
     for (const term of ["adminBtn", "adminPinModal", "enableEditMode", "Visual Editor"]) {
       assert.equal(content.includes(term), false, `Admin trigger "${term}" must not be in guest file ${file}`);
@@ -1417,10 +1417,10 @@ async function recordOpeningAndReducedMotion(browser) {
     }
   }
 
-  // Script-failure fallback: content must remain visible even if app.js fails to load
+  // Script-failure fallback: content must remain visible even if invitation-app.js fails to load
   const failCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
   const failPage = await failCtx.newPage();
-  await failPage.route("**/app.js", (route) => route.abort());
+  await failPage.route("**/invitation-app.js", (route) => route.abort());
   await failPage.goto(BASE_URL, { waitUntil: "domcontentloaded" });
   await failPage.waitForTimeout(2000);
   const failVisible = await failPage.evaluate(() => {

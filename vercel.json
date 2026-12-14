@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "framework": null,
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/api/(.*)", "destination": "/api/index" }
@@ -13,6 +14,12 @@
     },
     {
       "source": "/invitation.config.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/invitation-app.js",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
