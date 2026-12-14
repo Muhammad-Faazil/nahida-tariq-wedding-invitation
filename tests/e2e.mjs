@@ -84,6 +84,7 @@ async function checkCleanSourceAndSecurity() {
   for (const [method, endpoint] of [
     ["GET", "/api/admin/rsvps"],
     ["POST", "/api/admin/rsvps/sync-sheets"],
+    ["POST", "/api/admin/rsvps/restore-from-sheet"],
     ["POST", "/api/admin/rsvps/nonexistent_id/sync"],
     ["DELETE", "/api/admin/wishes/nonexistent_id"],
     ["PUT", "/api/admin/texts"],

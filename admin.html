@@ -118,6 +118,7 @@
     <div class="toolbar">
       <input id="rsvpSearch" class="input" style="max-width:280px" placeholder="Search guest name…"/>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="restoreSheetBtn" type="button" class="btn">Restore Missing from Sheet</button>
         <button id="syncSheetsBtn" type="button" class="btn">Sync Pending to Sheets</button>
         <button id="exportCsvBtn" type="button" class="btn solid">Export CSV</button>
       </div>
@@ -306,6 +307,18 @@
         toast(`Synced ${res.synced} RSVP(s) to Google Sheets`);
       }else{
         toast(`Synced ${res.synced}, ${res.failed} pending (${res.lastError || 'check Sheets config'})`, true);
+      }
+    }catch(err){ toast(err.message, true); }
+  };
+
+  document.getElementById('restoreSheetBtn').onclick = async () => {
+    try{
+      const res = await api('/api/admin/rsvps/restore-from-sheet', { method:'POST', body:'{}' });
+      await loadDashboard();
+      if(res.restored > 0){
+        toast(`Restored ${res.restored} RSVP record(s) from Google Sheet`);
+      }else{
+        toast('Database already contains every RSVP in Google Sheet');
       }
     }catch(err){ toast(err.message, true); }
   };
