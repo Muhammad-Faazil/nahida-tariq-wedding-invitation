@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none">
+  <defs>
+    <mask id="nt-weave-t-ox">
+      <rect width="220" height="200" fill="white"/>
+      <path d="M56 56 L146 148" stroke="black" stroke-width="18" stroke-linecap="butt"/>
+    </mask>
+  </defs>
+
+  <ellipse cx="110" cy="100" rx="95" ry="85" stroke="#B39663" stroke-width="1.2" stroke-opacity="0.85"/>
+  <ellipse cx="110" cy="100" rx="89" ry="79" stroke="#B39663" stroke-width="0.65" stroke-dasharray="2.5 3.5" stroke-opacity="0.62"/>
+  <path d="M110 9 L114 15 L110 21 L106 15 Z" fill="#B39663"/>
+  <path d="M110 179 L114 185 L110 191 L106 185 Z" fill="#B39663"/>
+
+  <g transform="translate(4 1)">
+    <g fill="#781D2D">
+      <path d="M68 42 C68 51 64 56 60 58 L62 60 C67 56 72 50 75 45 L155 45 C158 50 163 56 168 60 L170 58 C166 56 162 51 162 42 Z"/>
+      <g mask="url(#nt-weave-t-ox)">
+        <path d="M110.5 44 L119.5 44 L119.5 147 L110.5 147 Z"/>
+        <path d="M100 146 C106 146 109 145 110.5 142 L119.5 142 C121 145 124 146 130 146 L130 148 L100 148 Z"/>
+      </g>
+    </g>
+
+    <g fill="#781D2D">
+      <path d="M54 62 L57 62 L57 147 L54 147 Z"/>
+      <path d="M44 60 L64 60 L64 62 C59 62 57.5 63 57 65 L54 65 C53.5 63 51 62 44 62 Z"/>
+      <path d="M44 146 C50 146 53 145 54 142 L57 142 C58 145 61 146 67 146 L67 148 L44 148 Z"/>
+      <path d="M54 60 L65 60 L147 148 L136 148 Z"/>
+      <path d="M144 60 L147 60 L147 148 L144 148 Z"/>
+      <path d="M135 60 L156 60 L156 62 C150 62 148 63 147 65 L144 65 C143 63 141 62 135 62 Z"/>
+    </g>
+  </g>
+</svg>

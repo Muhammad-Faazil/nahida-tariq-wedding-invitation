@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin Dashboard — Nahida Bava &amp; Tariq Rahim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="invitation.config.js"></script>
+<style>
+  :root{
+    --ivory:#FAF5EB; --backdrop:#EADCC6; --maroon:#781D2D; --gold:#B39663;
+    --rust:#781D2D; --ink:#362820; --muted:#5C493E; --border:rgba(179,150,99,.46);
+    --caps:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--backdrop);color:var(--ink);font-family:var(--caps);font-size:17px;line-height:1.5;min-height:100vh}
+  .gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .gate-card{background:var(--ivory);border:1px solid var(--gold);border-radius:18px;padding:30px 24px;width:min(92vw,360px);text-align:center;box-shadow:0 18px 50px rgba(56,40,33,.14)}
+  .eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1,h2{font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon)}
+  .gate-card h1{font-size:23px;margin:10px 0 18px}
+  .input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--ivory);font-family:var(--caps);font-size:18px;color:var(--ink);outline:none}
+  .input:focus{border-color:var(--maroon)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:999px;border:1px solid var(--maroon);background:var(--ivory);color:var(--maroon);font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+  .btn.solid{background:var(--maroon);color:var(--ivory);border-color:var(--maroon)}
+  .btn.danger{border-color:var(--rust);color:var(--rust)}
+  .err{min-height:20px;font-style:italic;color:var(--maroon);font-size:15px;margin-top:8px}
+
+  .dash{max-width:1040px;margin:0 auto;padding:24px 18px 60px;display:none}
+  .dash.show{display:block}
+  .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:20px}
+  .topbar-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+  .stat{background:var(--ivory);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:32px;font-weight:500;color:var(--maroon);line-height:1.1}
+  .stat span{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:var(--ivory);font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+  .tab.active{background:var(--maroon);color:var(--ivory);border-color:var(--maroon)}
+
+  .panel{background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:20px;display:none}
+  .panel.active{display:block}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th,td{padding:11px 10px;border-bottom:1px dashed var(--border);text-align:left;vertical-align:top}
+  th{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+  .badge.yes{background:rgba(104,31,48,.12);color:var(--maroon)}
+  .badge.no{background:rgba(174,88,56,.14);color:var(--rust)}
+  .badge.synced{background:rgba(68,108,65,.14);color:#355932}
+  .badge.pending{background:rgba(179,138,77,.2);color:#735320}
+  .sheets-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.55);margin-bottom:14px;font-size:14.5px;color:var(--muted)}
+  .card-list{display:grid;gap:12px}
+  .item-card{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--ivory)}
+  .item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+  .item-meta{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:rgba(56,40,33,.96);color:var(--ivory);padding:11px 22px;border-radius:30px;font-family:var(--sans);font-size:12px;opacity:0;transition:.3s;pointer-events:none;z-index:999}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confirm-mask{position:fixed;inset:0;z-index:1000;background:rgba(56,40,33,.65);display:none;align-items:center;justify-content:center;padding:20px}
+  .confirm-mask.show{display:flex}
+  .confirm-box{background:var(--ivory);border:1px solid var(--gold);border-radius:16px;padding:24px 20px;width:min(92vw,420px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .confirm-box h3{font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);font-size:18px;margin-bottom:8px}
+  .confirm-quote{background:rgba(179,138,77,.09);border-left:3px solid var(--maroon);padding:12px 14px;border-radius:6px;margin:12px 0 18px}
+  .confirm-quote .q-author{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);font-weight:500;margin-bottom:4px}
+  .confirm-quote .q-msg{font-style:italic;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  @media(max-width:680px){
+    table,thead,tbody,th,td,tr{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--ivory)}
+    td{border:none;padding:4px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="gate" id="loginGate">
+  <div class="gate-card">
+    <p class="eyebrow">Private Dashboard</p>
+    <h1 id="gateTitle">Admin Access</h1>
+    <input id="pinInput" class="input" type="password" placeholder="Enter Admin PIN" autocomplete="off" style="text-align:center;letter-spacing:.25em"/>
+    <div class="err" id="pinErr"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <a href="index.html" class="btn" style="flex:1">Back</a>
+      <button id="loginBtn" type="button" class="btn solid" style="flex:1">Sign In</button>
+    </div>
+  </div>
+</div>
+
+<div class="dash" id="dashApp">
+  <div class="topbar">
+    <div>
+      <p class="eyebrow">Admin Dashboard</p>
+      <h1 id="dashTitle" style="font-size:22px;margin-top:4px">Nahida Bava &amp; Tariq Rahim</h1>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn">View Invite</a>
+      <button id="logoutBtn" type="button" class="btn danger">Log Out</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stRsvps">0</b><span>Total RSVPs</span></div>
+    <div class="stat"><b id="stAttending">0</b><span>Attending</span></div>
+    <div class="stat"><b id="stGuests">0</b><span>Total Guests</span></div>
+    <div class="stat"><b id="stDeclined">0</b><span>Declined</span></div>
+    <div class="stat"><b id="stWishes">0</b><span>Wishes</span></div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="rsvps">RSVPs</button>
+    <button type="button" class="tab" id="wishesTabBtn" data-tab="wishes">Written Wishes</button>
+  </div>
+
+  <div class="panel active" id="panel-rsvps">
+    <div class="toolbar">
+      <input id="rsvpSearch" class="input" style="max-width:280px" placeholder="Search guest name…"/>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="syncSheetsBtn" type="button" class="btn">Sync Pending to Sheets</button>
+        <button id="exportCsvBtn" type="button" class="btn solid">Export CSV</button>
+      </div>
+    </div>
+    <div class="sheets-bar" id="sheetsStatusBar">Google Sheets sync status loading…</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Attendance</th>
+          <th>Event</th>
+          <th>Guest Count</th>
+          <th>Note</th>
+          <th>Google Sheet</th>
+          <th>Updated</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rsvpTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" id="panel-wishes">
+    <h2 style="font-size:18px;margin-bottom:12px">Written Wishes</h2>
+    <div class="card-list" id="adminWishesList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="confirm-mask" id="wishConfirmBox" role="dialog" aria-modal="true" aria-labelledby="confirmWishTitle">
+  <div class="confirm-box">
+    <h3 id="confirmWishTitle">Remove Written Wish?</h3>
+    <p style="font-size:16px;color:var(--muted)">This wish will be removed from both the dashboard and public guest wishes feed.</p>
+    <div class="confirm-quote">
+      <div class="q-author" id="confirmWishAuthor"></div>
+      <div class="q-msg" id="confirmWishMsg"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="btn" id="confirmWishCancel">Cancel</button>
+      <button type="button" class="btn solid" id="confirmWishYes">Delete Wish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const CFG = window.INVITATION_CONFIG || {};
+  const C = CFG.couple || {};
+  const coupleLabel = `${C.brideFirstName || 'Nahida Bava'} & ${C.groomFirstName || 'Tariq Rahim'}`;
+  document.getElementById('gateTitle').textContent = `${coupleLabel} · Admin`;
+  document.getElementById('dashTitle').textContent = `${coupleLabel} · Dashboard`;
+
+  const isCrossPortLocal = location.protocol === 'http:' && location.port === '5500';
+  function resolveApiUrl(url){
+    if(isCrossPortLocal && typeof url === 'string' && url.startsWith('/api/')){
+      return `${location.protocol}//${location.hostname}:3000${url}`;
+    }
+    return url;
+  }
+
+  let rsvpsData = [];
+  let sheetsMeta = { configured: false, tabName: 'Guest List' };
+  let summaryMeta = { pendingSyncCount: 0 };
+  let publicData = { wishes: [] };
+
+  function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+  function toast(msg, isErr){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.style.background=isErr?'rgba(104,31,48,.96)':'';
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 3200);
+  }
+  async function api(url, opts){
+    const r = await fetch(resolveApiUrl(url), {
+      credentials: isCrossPortLocal ? 'include' : 'same-origin',
+      cache: 'no-store',
+      ...opts,
+      headers:{ 'Content-Type':'application/json', ...((opts&&opts.headers)||{}) }
+    });
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  async function loadDashboard(){
+    const [rsvpRes, pubRes] = await Promise.all([
+      api('/api/admin/rsvps', { method:'GET' }),
+      api('/api/public/state', { method:'GET' })
+    ]);
+    rsvpsData = rsvpRes.rsvps || [];
+    publicData = pubRes || {};
+    const sum = rsvpRes.summary || {};
+    summaryMeta = sum;
+    sheetsMeta = rsvpRes.sheets || { configured: false, tabName: 'Guest List' };
+    document.getElementById('stRsvps').textContent = sum.total || 0;
+    document.getElementById('stAttending').textContent = sum.attendingCount || 0;
+    document.getElementById('stGuests').textContent = sum.totalGuests || 0;
+    document.getElementById('stDeclined').textContent = sum.declinedCount || 0;
+    const wishCount = (publicData.wishes || []).length;
+    document.getElementById('stWishes').textContent = wishCount;
+    const wTab = document.getElementById('wishesTabBtn');
+    if (wTab) wTab.textContent = `Written Wishes (${wishCount})`;
+    renderSheetsBanner();
+    renderRsvps();
+    renderWishes();
+  }
+
+  function renderSheetsBanner(){
+    const bar = document.getElementById('sheetsStatusBar');
+    if(!bar) return;
+    const pending = summaryMeta.pendingSyncCount || 0;
+    const tab = esc(sheetsMeta.tabName || 'Guest List');
+    if(!sheetsMeta.configured){
+      bar.innerHTML = `<span><b>Google Sheets:</b> Not connected yet (tab: <i>${tab}</i>). All RSVPs remain safely saved in the database and can be synced once credentials are added.</span>`;
+    }else if(pending > 0){
+      bar.innerHTML = `<span><b>Google Sheets:</b> Connected (tab: <i>${tab}</i>) · <b>${pending}</b> RSVP${pending===1?'':'s'} pending sync.</span>`;
+    }else{
+      bar.innerHTML = `<span><b>Google Sheets:</b> Connected (tab: <i>${tab}</i>) · All recorded RSVPs synced.</span>`;
+    }
+  }
+
+  function renderRsvps(){
+    const q = (document.getElementById('rsvpSearch').value || '').trim().toLowerCase();
+    const rows = rsvpsData.filter(r => !q || (r.name||'').toLowerCase().includes(q));
+    const tbody = document.getElementById('rsvpTableBody');
+    if(!rows.length){
+      tbody.innerHTML = '<tr><td colspan="8" style="font-style:italic;color:var(--muted)">No RSVPs recorded yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => {
+      const evNames = (Array.isArray(r.events) && r.events.length ? r.events : ['Nikkah']).map(esc).join(', ');
+      const guestCount = r.attending ? (r.totalMembers || r.members || 1) : 0;
+      const sync = r.sheetsSync || {};
+      const synced = sync.status === 'synced';
+      const syncHtml = synced
+        ? '<span class="badge synced">Synced</span>'
+        : `<span class="badge pending" title="${esc(sync.lastError || 'Sync pending')}">Pending</span> <button type="button" class="btn" style="padding:3px 8px;font-size:9px;margin-top:4px" onclick="retryRsvpSync('${esc(r.id)}')">Retry</button>`;
+      return `<tr>
+        <td><b>${esc(r.name)}</b></td>
+        <td><span class="badge ${r.attending?'yes':'no'}">${r.attending?'Attending':'Unable to attend'}</span></td>
+        <td>${evNames}</td>
+        <td><b>${guestCount}</b></td>
+        <td style="font-style:italic">${esc(r.message || '—')}</td>
+        <td>${syncHtml}</td>
+        <td class="item-meta">${esc(r.time || '')}</td>
+        <td><button type="button" class="btn danger" style="padding:5px 10px;font-size:9px" onclick="delRsvp('${esc(r.id)}')">Delete</button></td>
+      </tr>`;
+    }).join('');
+  }
+  document.getElementById('rsvpSearch').addEventListener('input', renderRsvps);
+
+  window.retryRsvpSync = async function(id){
+    try{
+      const res = await api(`/api/admin/rsvps/${encodeURIComponent(id)}/sync`, { method:'POST', body:'{}' });
+      rsvpsData = res.rsvps || rsvpsData;
+      summaryMeta = res.summary || summaryMeta;
+      sheetsMeta = res.sheets || sheetsMeta;
+      renderSheetsBanner();
+      renderRsvps();
+      toast(res.ok ? 'Synced RSVP to Google Sheets' : (res.error || 'Sync still pending'), !res.ok);
+    }catch(err){ toast(err.message, true); }
+  };
+
+  document.getElementById('syncSheetsBtn').onclick = async () => {
+    try{
+      const res = await api('/api/admin/rsvps/sync-sheets', { method:'POST', body:'{}' });
+      rsvpsData = res.rsvps || rsvpsData;
+      summaryMeta = res.summary || summaryMeta;
+      sheetsMeta = res.sheets || sheetsMeta;
+      renderSheetsBanner();
+      renderRsvps();
+      if(res.attempted === 0){
+        toast('All RSVPs are already synced');
+      }else if(res.failed === 0){
+        toast(`Synced ${res.synced} RSVP(s) to Google Sheets`);
+      }else{
+        toast(`Synced ${res.synced}, ${res.failed} pending (${res.lastError || 'check Sheets config'})`, true);
+      }
+    }catch(err){ toast(err.message, true); }
+  };
+
+  window.delRsvp = async function(id){
+    try{
+      await api(`/api/admin/rsvps/${encodeURIComponent(id)}`, { method:'DELETE' });
+      rsvpsData = rsvpsData.filter(r => r.id !== id);
+      toast('RSVP deleted');
+      await loadDashboard();
+    }catch(err){ toast(err.message, true); }
+  };
+
+  document.getElementById('exportCsvBtn').onclick = () => {
+    const header = ['Name','Attending','TotalGuests','Events','Note','Time'];
+    const lines = [header.join(',')];
+    for(const r of rsvpsData){
+      const ev = (Array.isArray(r.events)&&r.events.length ? r.events : ['Nikkah']).join('; ');
+      const count = r.attending ? (r.totalMembers||r.members||1) : 0;
+      const row = [r.name, r.attending?'Attending':'Unable to attend', count, ev, r.message||'', r.time||'']
+        .map(v => `"${String(v).replace(/"/g,'""')}"`);
+      lines.push(row.join(','));
+    }
+    const blob = new Blob([lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='nahida-tariq-rsvps.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 3000);
+  };
+
+  function renderWishes(){
+    const list = document.getElementById('adminWishesList');
+    const wishes = publicData.wishes || [];
+    list.innerHTML = wishes.length ? wishes.map(w => `
+      <div class="item-card">
+        <div class="item-head">
+          <b>${esc(w.name)}</b>
+          <span class="item-meta">${esc(w.time || '')} · ♥ ${w.likes || 0}</span>
+        </div>
+        <p style="font-style:italic;margin-bottom:8px">${esc(w.msg)}</p>
+        ${w.reply && w.reply.msg ? `<div style="padding:8px 10px;border-left:2px solid var(--gold);background:rgba(179,138,77,.1);margin-bottom:8px"><b>Reply:</b> ${esc(w.reply.msg)}</div>` : ''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="input" style="flex:1;min-width:180px;padding:7px 10px;font-size:15px" id="rep-${esc(w.id)}" value="${esc((w.reply&&w.reply.msg)||'')}" placeholder="Write couple reply…"/>
+          <button type="button" class="btn" onclick="saveReply('${esc(w.id)}')">Save Reply</button>
+          <button type="button" class="btn danger" onclick="delWish('${esc(w.id)}')">Delete</button>
+        </div>
+      </div>`).join('') : '<p style="font-style:italic;color:var(--muted)">No written wishes yet.</p>';
+  }
+
+  window.saveReply = async function(id){
+    const val = (document.getElementById('rep-'+id).value || '').trim();
+    if(!val) return toast('Reply cannot be empty', true);
+    try{
+      await api(`/api/admin/wishes/${encodeURIComponent(id)}/reply`, { method:'PUT', body: JSON.stringify({ msg: val }) });
+      toast('Reply saved');
+      await loadDashboard();
+    }catch(err){ toast(err.message, true); }
+  };
+  window.delWish = function(id){
+    const wish = (publicData.wishes || []).find(w => w.id === id);
+    if(!wish) return;
+    const box = document.getElementById('wishConfirmBox');
+    document.getElementById('confirmWishAuthor').textContent = wish.name || 'Guest';
+    document.getElementById('confirmWishMsg').textContent = wish.msg || '';
+    box.classList.add('show');
+
+    const cancelBtn = document.getElementById('confirmWishCancel');
+    const yesBtn = document.getElementById('confirmWishYes');
+    cancelBtn.onclick = () => box.classList.remove('show');
+    yesBtn.disabled = false;
+    yesBtn.textContent = 'Delete Wish';
+    yesBtn.onclick = async () => {
+      yesBtn.disabled = true;
+      yesBtn.textContent = 'Deleting…';
+      try{
+        await api(`/api/admin/wishes/${encodeURIComponent(id)}`, { method:'DELETE' });
+        box.classList.remove('show');
+        toast('Wish deleted');
+        await loadDashboard();
+      }catch(err){
+        yesBtn.disabled = false;
+        yesBtn.textContent = 'Delete Wish';
+        toast(err.message, true);
+      }
+    };
+  };
+
+  async function enterDashboard(){
+    document.getElementById('loginGate').style.display = 'none';
+    document.getElementById('dashApp').classList.add('show');
+    await loadDashboard();
+  }
+
+  document.getElementById('loginBtn').onclick = async () => {
+    const pin = (document.getElementById('pinInput').value || '').trim();
+    const errEl = document.getElementById('pinErr');
+    errEl.textContent = '';
+    try{
+      await api('/api/admin/login', { method:'POST', body: JSON.stringify({ pin }) });
+      await enterDashboard();
+    }catch(err){ errEl.textContent = err.message || 'Incorrect PIN'; }
+  };
+  document.getElementById('pinInput').addEventListener('keydown', e => {
+    if(e.key==='Enter') document.getElementById('loginBtn').click();
+  });
+  document.getElementById('logoutBtn').onclick = async () => {
+    await api('/api/admin/logout', { method:'POST', body:'{}' }).catch(()=>{});
+    location.reload();
+  };
+
+  api('/api/admin/session', { method:'GET' }).then(s => {
+    if(s.authenticated) enterDashboard();
+  }).catch(()=>{});
+})();
+</script>
+</body>
+</html>
