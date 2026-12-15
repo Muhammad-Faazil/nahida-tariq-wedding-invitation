@@ -89,7 +89,7 @@ window.INVITATION_CONFIG = {
         weekday: "Sunday",
         title: "Arikuth Kalyaanam",
         time: "6:30 PM",
-        location: "",
+        location: "Bride's Residence",
         note: "",
         dressCode: {
           heading: "Attire",
@@ -119,7 +119,7 @@ window.INVITATION_CONFIG = {
         note: "",
         dressCode: {
           heading: "Dress code",
-          label: "Dress code: Any shade of green",
+          label: "Any shades of green",
           swatches: [
             { color: "#C5D4B8", label: "Light sage" },
             { color: "#93AB82", label: "Sage green" },
@@ -196,7 +196,7 @@ window.INVITATION_CONFIG = {
     eyebrow: "Our Families",
     bride: {
       fullName: "Nahida Bava",
-      relationLine: "Daughter of Mohammed Ali Noon Bava and Shakkeela NoonBava",
+      relationLine: "Daughter of Mohammed Ali Noon Bava and Shakeela Noon Bava",
       address: "EVRA 540, Bin House, Jagathy, Trivandrum."
     },
     groom: {

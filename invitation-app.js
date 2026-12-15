@@ -1862,7 +1862,7 @@
     ctx.fillStyle = "#362820";
     ctx.font = '400 21.5px "Cormorant Garamond", Georgia, serif';
     const bEndY = drawWrappedLines(
-      bride.relationLine || "Daughter of Mohammed Ali Noon Bava and Shakkeela NoonBava",
+      bride.relationLine || "Daughter of Mohammed Ali Noon Bava and Shakeela Noon Bava",
       leftX,
       1978,
       580,
